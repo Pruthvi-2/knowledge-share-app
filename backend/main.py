@@ -16,7 +16,7 @@ app = FastAPI(title=os.getenv("APP_TITLE", "Knowledge Sharing API"))
 allowed_origins_str = os.getenv("ALLOWED_ORIGINS", "*")
 if allowed_origins_str == "*":
     allow_origins = ["*"]
-    allow_credentials = False
+    allow_credentials = True
 else:
     allow_origins = allowed_origins_str.split(",")
     allow_credentials = True

@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:8001/api'  // Update this to your production backend URL
+  apiUrl: 'https://knowledge-share-app.onrender.com/api'  // Update this to your production backend URL
 };
