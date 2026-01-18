@@ -1,0 +1,73 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-8">
+      <div class="flex items-center gap-4">
+        <mat-icon class="text-5xl">school</mat-icon>
+        <div>
+          <h1 class="text-3xl font-bold">Knowledge Sharing Sessions</h1>
+          <p class="text-sm opacity-90">Manage and schedule team knowledge-sharing sessions</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats Cards -->
+  <div class="container mx-auto px-4 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <mat-card class="shadow-md hover:shadow-xl transition-shadow">
+        <mat-card-content class="bg-gradient-to-br from-blue-50 to-indigo-50">
+          <div class="flex items-center justify-between p-2">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Total Sessions</p>
+              <p class="text-4xl font-bold text-blue-700">{{ totalSessions$ | async }}</p>
+            </div>
+            <div class="bg-blue-600 rounded-full p-3">
+              <mat-icon class="text-4xl text-white">library_books</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="shadow-md hover:shadow-xl transition-shadow">
+        <mat-card-content class="bg-gradient-to-br from-indigo-50 to-blue-50">
+          <div class="flex items-center justify-between p-2">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Upcoming</p>
+              <p class="text-4xl font-bold text-indigo-700">{{ upcomingCount$ | async }}</p>
+            </div>
+            <div class="bg-indigo-600 rounded-full p-3">
+              <mat-icon class="text-4xl text-white">event_upcoming</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="shadow-md hover:shadow-xl transition-shadow">
+        <mat-card-content class="bg-gradient-to-br from-green-50 to-emerald-50">
+          <div class="flex items-center justify-between p-2">
+            <div>
+              <p class="text-sm font-medium text-gray-600">Completed</p>
+              <p class="text-4xl font-bold text-green-700">{{ pastCount$ | async }}</p>
+            </div>
+            <div class="bg-green-600 rounded-full p-3">
+              <mat-icon class="text-4xl text-white">check_circle</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container mx-auto px-4 pb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1">
+        <app-session-form></app-session-form>
+      </div>
+      <div class="lg:col-span-2">
+        <app-session-list></app-session-list>
+      </div>
+    </div>
+  </div>
+</div>

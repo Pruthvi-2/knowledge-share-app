@@ -1,0 +1,85 @@
+<div class="flex flex-col gap-6">
+  <!-- Search and Filter -->
+  <mat-card class="shadow-md">
+    <mat-card-content class="p-6">
+      <div class="flex flex-col md:flex-row gap-4 items-center">
+        <mat-form-field appearance="fill" class="flex-1">
+          <mat-label>Search Sessions</mat-label>
+          <input matInput [value]="searchTerm" (input)="onSearchChange($event)" placeholder="Search by topic, presenter, or description...">
+          <mat-icon matSuffix class="text-blue-600">search</mat-icon>
+        </mat-form-field>
+
+        <mat-button-toggle-group (change)="onFilterChange($event.value)" [value]="filterBy" class="flex gap-2">
+          <mat-button-toggle value="all" class="font-medium">All</mat-button-toggle>
+          <mat-button-toggle value="presenter" class="font-medium">Presenter</mat-button-toggle>
+          <mat-button-toggle value="topic" class="font-medium">Topic</mat-button-toggle>
+          <mat-button-toggle value="date" class="font-medium">Date</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Sessions Table -->
+  <mat-card class="shadow-md">
+    <mat-card-header>
+      <mat-card-title class="text-2xl font-bold">Sessions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="overflow-x-auto">
+        <mat-table [dataSource]="dataSource" matSort class="w-full">
+          <!-- Topic Column -->
+          <ng-container matColumnDef="topic">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Topic</mat-header-cell>
+            <mat-cell *matCellDef="let session" class="font-medium">{{ session.topic }}</mat-cell>
+          </ng-container>
+
+          <!-- Presenter Column -->
+          <ng-container matColumnDef="presenterName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Presenter</mat-header-cell>
+            <mat-cell *matCellDef="let session">{{ session.presenterName }}</mat-cell>
+          </ng-container>
+
+          <!-- Email Column -->
+          <ng-container matColumnDef="email">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Email</mat-header-cell>
+            <mat-cell *matCellDef="let session">{{ session.email }}</mat-cell>
+          </ng-container>
+
+          <!-- Date Column -->
+          <ng-container matColumnDef="presentationDate">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Date</mat-header-cell>
+            <mat-cell *matCellDef="let session">{{ formatDate(session.presentationDate) }}</mat-cell>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+            <mat-cell *matCellDef="let session">
+              <span [class]="isUpcoming(session.presentationDate) ? 'text-blue-600 font-medium' : 'text-green-600 font-medium'">
+                {{ isUpcoming(session.presentationDate) ? 'Upcoming' : 'Past' }}
+              </span>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+            <mat-cell *matCellDef="let session">
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+        </mat-table>
+      </div>
+
+      <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+
+      <!-- No sessions message -->
+      <div *ngIf="dataSource.data.length === 0" class="text-center py-8">
+        <mat-icon class="text-6xl text-gray-400">event_busy</mat-icon>
+        <p class="text-gray-600 mt-2">No sessions found</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
